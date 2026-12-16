@@ -605,7 +605,7 @@ pre.bibtex {
 
 .entries > li.has-logo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px;
+  grid-template-columns: minmax(0, 1fr) 120px;
   grid-template-areas: "text logo";
   gap: 0 1.5rem;
   align-items: start;
@@ -618,10 +618,6 @@ pre.bibtex {
   display: block;
   width: 100%;
   height: auto;
-  background: #fff;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 0.3rem 0.45rem;
   margin-top: 0.2rem;
 }
 
@@ -630,7 +626,7 @@ pre.bibtex {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "logo" "text";
   }
-  .sw-logo { width: 220px; margin: 0 0 0.9rem; }
+  .sw-logo { width: 110px; margin: 0 0 0.9rem; }
 }
 
 /* ---------------------------------------------------- mobile shift */
