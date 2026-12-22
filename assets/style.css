@@ -583,6 +583,105 @@ footer.page p { margin: 0; }
   padding-top: 0.85rem;
 }
 
+/* Goodness-of-fit with distance profiles. Drawn by
+   assets/distance-profile.js. Green is the model, ink is the data and
+   gold is the centre and its largest gap, in both panels. */
+
+.dp-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  gap: 0 0.5rem;
+  align-items: center;
+}
+
+.dp-canvas .dp-chart { touch-action: auto; }
+
+.dp-ring { fill: none; stroke: var(--rule); }
+.dp-dot { fill: var(--bg); stroke: var(--ink); }
+.dp-dot.is-in { fill: var(--ink); stroke: var(--surface); }
+.dp-ball { fill: none; stroke: var(--award); stroke-width: 2.4; }
+.dp-centre { cursor: grab; outline: none; }
+.dp-centre.is-dragging { cursor: grabbing; }
+.dp-centre-dot { fill: var(--award); stroke: var(--surface); stroke-width: 2.5; }
+.dp-centre:focus-visible .dp-centre-dot { stroke: var(--green-lift); stroke-width: 4; }
+.dp-symbol {
+  fill: var(--award);
+  font-family: math, "STIX Two Text", Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  text-anchor: middle;
+}
+
+.dp-pole { fill: var(--ink-soft); font-family: math, serif; font-size: 16px; text-anchor: middle; }
+.dp-sub { font-size: 11px; }
+
+.dp-axis { stroke: var(--ink-soft); stroke-width: 1; }
+.dp-grid { stroke: var(--rule); stroke-width: 1; }
+.dp-tick, .dp-title { fill: var(--ink-soft); font-family: var(--body); font-size: 12px; }
+.dp-title { font-size: 13px; }
+.dp-model { fill: none; stroke: var(--green-lift); stroke-width: 2.6; }
+.dp-data { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
+.dp-gap { stroke: var(--award); stroke-width: 4; }
+.dp-gaps { stroke: var(--award); stroke-width: 1.3; stroke-opacity: 0.45; }
+.dp-drop { stroke: var(--award); stroke-width: 1.4; stroke-dasharray: 2.5 3; }
+
+.lg-centre { width: 12px; height: 12px; border-radius: 50%; background: var(--award); }
+.lg-data { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--bg); }
+.lg-model { width: 18px; height: 3px; background: var(--green-lift); }
+.lg-gap { width: 4px; height: 15px; background: var(--award); }
+.lg-empirical { width: 18px; height: 2px; background: var(--ink); }
+.lg-gaps {
+  width: 13px;
+  height: 15px;
+  background: repeating-linear-gradient(90deg,
+    color-mix(in srgb, var(--award) 45%, transparent) 0 1.3px, transparent 1.3px 2.9px);
+}
+
+.dp-def {
+  display: grid;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 1.1rem;
+  font-size: min(1em, 4.1vw);
+}
+
+.dp-law {
+  margin: 0.9rem 0 0.5rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.demo-profile .demo-controls { align-items: center; gap: 0.5rem 1.4rem; }
+.dp-slider, .dp-sizes { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--ink-soft); }
+.dp-slider input { width: 9rem; accent-color: var(--green); }
+.dp-slider output { min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.dp-sizes { gap: 0.25rem; }
+.dp-sizes em { margin-right: 0.25rem; }
+.demo-controls .dp-sizes button { padding: 0.2rem 0.55rem; letter-spacing: 0; }
+.demo-controls button[aria-pressed="true"] {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 50%, transparent);
+  background: var(--green-tint);
+}
+
+.dp-tests {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 2.2rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.dp-tests > span { display: flex; align-items: center; gap: 0.6rem; }
+.dp-p { font-variant-numeric: tabular-nums; min-width: 7.6em; }
+.demo-profile .demo-readout { margin-top: 0.6rem; }
+
+@media (max-width: 560px) {
+  .dp-canvas { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* -------------------------------------------- BibTeX (Publications)
    Shown only if the browser refuses to copy to the clipboard. */
 
