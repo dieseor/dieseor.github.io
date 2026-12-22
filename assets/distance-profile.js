@@ -34,7 +34,7 @@
   var PI = Math.PI, TAU = 2 * PI;
   var NS = 'http://www.w3.org/2000/svg';
   var SIZES = [50, 100, 200, 400, 800], KAPPA = 2, B = 999, ALPHA = 0.05;
-  var SEED = 55, OMEGA0 = 135 * PI / 180;
+  var SEED = 1045, OMEGA0 = 135 * PI / 180;
 
   /* ---------------------------------------------------------- randomness */
 
